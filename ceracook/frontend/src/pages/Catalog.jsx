@@ -11,24 +11,19 @@ const productImages = [
 ];
 
 export default function Catalog() {
-  const [products, setProducts] = useState(null);
-  const [error, setError] = useState('');
+  const [products, setProducts] = useState([]);
 
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         const response = await fetch('/api/products');
 
-        if (!response.ok) {
-          throw new Error('Gagal mengambil katalog');
-        }
+        if (!response.ok) return;
 
         const data = await response.json();
         setProducts(data);
       } catch (err) {
-        setError(
-          'Katalog gagal dimuat. Pastikan server backend berjalan.'
-        );
+        console.error('Gagal mengambil katalog:', err);
       }
     };
 
@@ -48,13 +43,7 @@ export default function Catalog() {
         </p>
       </section>
 
-      {error && <p className="container error">{error}</p>}
-
-      {!error && !products && (
-        <p className="container">Memuat…</p>
-      )}
-
-      {products?.map((p, i) => (
+      {products.map((p, i) => (
         <section
           key={p.id}
           className={`band ${i % 2 ? 'cream' : ''}`}
