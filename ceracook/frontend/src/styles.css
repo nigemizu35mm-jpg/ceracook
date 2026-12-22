@@ -209,3 +209,454 @@ input, select, textarea { width: 100%; min-height: 56px; padding: 12px 14px; bor
   display: inline-block;
   margin-top: 24px;
 }
+
+/* =================================
+   CERACOOK - RESPONSIVE DESIGN
+   HP, TABLET, LAPTOP & DESKTOP
+================================= */
+
+/* Mencegah halaman melebar ke samping */
+html {
+  width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* CONTAINER */
+.container {
+  width: min(1206px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* NAVBAR */
+.navbar {
+  width: 100%;
+  gap: 16px;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 2.5vw, 36px);
+}
+
+.navbar nav a {
+  white-space: nowrap;
+}
+
+/* HERO */
+.hero {
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.hero > * {
+  min-width: 0;
+}
+
+.hero-media {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.hero-media img {
+  width: 100%;
+  height: auto;
+  max-height: 650px;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* FEATURE */
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.feature-box {
+  width: 100%;
+  min-width: 0;
+}
+
+.feature-media {
+  width: 100%;
+  min-width: 0;
+  min-height: 350px;
+  overflow: hidden;
+}
+
+.feature-media img {
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  object-fit: contain;
+}
+
+/* PRODUCT */
+.product {
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 7vw, 100px);
+}
+
+.product > * {
+  min-width: 0;
+}
+
+.product .photo {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.product img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* BUTTON */
+.btn {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.actions {
+  align-items: center;
+}
+
+/* BOOKING FORM */
+form {
+  min-width: 0;
+}
+
+form > * {
+  min-width: 0;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .hero,
+  .two-col,
+  .survey,
+  .product,
+  .order,
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .hero {
+    padding-block: 48px;
+    min-height: auto;
+  }
+
+  .hero-media {
+    min-height: 0;
+  }
+
+  .hero-media img {
+    max-height: 520px;
+  }
+
+  .feature {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .feature-media {
+    min-height: 350px;
+  }
+
+  .feature-media img {
+    min-height: 350px;
+  }
+
+  .product.reverse > .photo {
+    order: 0;
+  }
+
+  .facts dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+  .intro {
+    padding-top: 64px;
+  }
+
+  .band {
+    padding-block: 64px;
+  }
+
+  .survey {
+    padding-bottom: 100px;
+  }
+
+  .footer-grid {
+    gap: 32px;
+  }
+}
+
+/* HP */
+@media (max-width: 600px) {
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: clamp(1.7rem, 7vw, 2.3rem);
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+
+  .lead {
+    font-size: 1rem;
+  }
+
+  /* NAVBAR HP */
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    padding-block: 16px;
+    gap: 14px;
+  }
+
+  .logo {
+    font-size: 1.7rem;
+  }
+
+  .navbar nav {
+    width: 100%;
+    justify-content: center;
+    gap: 10px 18px;
+    font-size: .9rem;
+  }
+
+  /* HERO HP */
+  .hero {
+    padding-block: 36px;
+    gap: 28px;
+  }
+
+  .display {
+    font-size: clamp(2.8rem, 13vw, 4.5rem);
+  }
+
+  .tagline {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-media img {
+    max-height: 420px;
+  }
+
+  .hero-media .rings,
+  .survey .rings {
+    display: none;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .actions .btn {
+    width: 100%;
+  }
+
+  /* FEATURE HP */
+  .feature-box {
+    padding: 32px 24px;
+  }
+
+  .feature-box p:not(.eyebrow) {
+    margin-bottom: 24px;
+  }
+
+  .feature-media {
+    min-height: 250px;
+  }
+
+  .feature-media img {
+    min-height: 250px;
+  }
+
+  /* SECTION */
+  .intro {
+    padding-block: 40px 32px;
+  }
+
+  .band {
+    padding-block: 48px;
+  }
+
+  .wordmark {
+    font-size: clamp(2.4rem, 12vw, 4rem);
+    margin-bottom: 32px;
+  }
+
+  .quote {
+    font-size: 1.5rem;
+    margin-top: 32px;
+  }
+
+  /* PRODUCT HP */
+  .product {
+    gap: 24px;
+  }
+
+  .product .photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+  }
+
+  .value {
+    font-size: 1.8rem;
+  }
+
+  /* FACTS */
+  .facts {
+    padding-block: 40px;
+  }
+
+  .facts dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .facts dd {
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* STEPS */
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 40px;
+  }
+
+  .steps span {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+    font-size: 1.2rem;
+  }
+
+  /* BOOKING */
+  .order {
+    gap: 28px;
+    padding-bottom: 40px;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px 16px;
+    border-radius: 12px;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+
+  input,
+  select,
+  textarea {
+    min-height: 50px;
+    font-size: 16px;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding-block: 48px 24px;
+  }
+
+  .footer-logo {
+    font-size: 2rem;
+  }
+
+  .copyright {
+    font-size: .8rem;
+  }
+}
+
+/* HP KECIL */
+@media (max-width: 380px) {
+
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .navbar nav {
+    gap: 8px 12px;
+    font-size: .82rem;
+  }
+
+  .facts dl {
+    gap: 20px 10px;
+  }
+
+  .facts dd {
+    font-size: 1.1rem;
+  }
+
+  .feature-box {
+    padding: 24px 18px;
+  }
+
+  form {
+    padding: 18px 12px;
+  }
+}
