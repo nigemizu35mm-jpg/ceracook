@@ -31,12 +31,6 @@ export default function Catalog() {
       <section className="intro container">
         <p className="eyebrow">KATALOG</p>
         <h1>Banyak ukuran untuk dapur Anda.</h1>
-        <p className="lead">
-          Setiap oil pot dibentuk dan dibakar dengan tangan,
-          dilengkapi saringan stainless steel yang bisa dilepas-pasang.
-          Warna dan tekstur bisa sedikit berbeda dari satu produk
-          ke produk lain.
-        </p>
       </section>
 
       {products.map((p, i) => (
