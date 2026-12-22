@@ -1,35 +1,31 @@
 
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Photo from '../components/Photo.jsx';
 
 const rupiah = (n) => 'Rp' + n.toLocaleString('id-ID');
 
-const productImages = [
-  '/images/product-1.jpeg',
-  '/images/product-2.jpeg',
+const products = [
+  {
+    id: 1,
+    name: 'Oil Pot 500 ml',
+    capacity: '500 ml',
+    price: 250000,
+    description:
+      'Oil pot handmade dengan saringan stainless steel yang bisa dilepas-pasang.',
+    image: '/images/product-1.jpeg',
+  },
+  {
+    id: 2,
+    name: 'Oil Pot 1000 ml',
+    capacity: '1000 ml',
+    price: 350000,
+    description:
+      'Oil pot handmade berkapasitas lebih besar, cocok untuk kebutuhan dapur sehari-hari.',
+    image: '/images/product-2.jpeg',
+  },
 ];
 
 export default function Catalog() {
-  const [products, setProducts] = useState([]);
-
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const response = await fetch('/api/products');
-
-        if (!response.ok) return;
-
-        const data = await response.json();
-        setProducts(data);
-      } catch (err) {
-        console.error('Gagal mengambil katalog:', err);
-      }
-    };
-
-    fetchProducts();
-  }, []);
-
   return (
     <>
       <section className="intro container">
@@ -52,7 +48,7 @@ export default function Catalog() {
             className={`container product ${i % 2 ? 'reverse' : ''}`}
           >
             <Photo
-              src={productImages[i] || p.image}
+              src={p.image}
               alt={p.name}
             />
 
