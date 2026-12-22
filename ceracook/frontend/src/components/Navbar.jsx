@@ -9,7 +9,7 @@ export default function Navbar() {
         {links.map(([to, label]) => (
           <NavLink key={to} to={to} end>{label}</NavLink>
         ))}
-        <Link to="/booking" className="btn">Booking Class</Link>
+      
       </nav>
     </header>
   );
